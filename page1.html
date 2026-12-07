@@ -32,17 +32,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!response.ok) throw new Error('Network response was not ok');
         
         const products = await response.json();
-        
-        container.innerHTML = ''; 
-        products.forEach(product => {
-            const card = document.createElement('div');
-            card.className = 'product-card';
-            card.innerHTML = `
-                <h3>${product.name}</h3>
-                <p>Цена: ${product.price} ₽</p>
-                <p>В наличии: ${product.inStock ? 'Да' : 'Нет'}</p>
-            `;
-            container.appendChild(card);
+products.forEach(product => {
+    const card = document.createElement('div');
+    card.className = 'product-card'; 
+    card.innerHTML = `
+        <img src="${product.image}" alt="${product.name}" class="product-img">
+        <div class="product-info">
+            <h3>${product.name}</h3>
+            <p class="product-desc">${product.description}</p>
+            <p class="product-price">${product.price.toLocaleString('ru-RU')} ₽</p>
+            <a href="${product.link}" target="_blank" class="buy-btn">Посмотреть в магазине</a>
+        </div>
+    `;
+    container.appendChild(card);
+});
         });
     } catch (error) {
         console.error('Ошибка загрузки данных:', error);
