@@ -30,26 +30,30 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
         const response = await fetch(API_URL);
         if (!response.ok) throw new Error('Network response was not ok');
-        
+
         const products = await response.json();
-products.forEach(product => {
-    const card = document.createElement('div');
-    card.className = 'product-card'; 
-    card.innerHTML = `
-        <img src="${product.image}" alt="${product.name}" class="product-img">
-        <div class="product-info">
-            <h3>${product.name}</h3>
-            <p class="product-desc">${product.description}</p>
-            <p class="product-price">${product.price.toLocaleString('ru-RU')} ₽</p>
-            <a href="${product.link}" target="_blank" class="buy-btn">Посмотреть в магазине</a>
-        </div>
-    `;
-    container.appendChild(card);
-});
-        });
+        
+        // ОЧЕНЬ ВАЖНО: Очищаем надпись "Загрузка каталога..." перед добавлением товаров
+        container.innerHTML = ''; 
+
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <img src="${product.image}" alt="${product.name}" class="product-img">
+                <div class="product-info">
+                    <h3>${product.name}</h3>
+                    <p class="product-desc">${product.description}</p>
+                    <p class="product-price">${product.price.toLocaleString('ru-RU')} ₽</p>
+                    <a href="${product.link}" target="_blank" class="buy-btn">Посмотреть в магазине</a>
+                </div>
+            `;
+            container.appendChild(card);
+        }); // Здесь должна быть только вот эта скобка и точка с запятой
+        
     } catch (error) {
         console.error('Ошибка загрузки данных:', error);
-        container.innerHTML = '<p>Не удалось загрузить каталог. Попробуйте позже.</p>';
+        container.innerHTML = '<p style="color: red;">Не удалось загрузить каталог. Попробуйте позже.</p>';
     }
 });
 </script>
