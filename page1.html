@@ -18,6 +18,38 @@
 <img src="img/3806.970.jpg" alt="Блок питания" width="300">
 <img src="img/images.jpg" alt="Материнская плата" width="300">
 <img src="img/6468878209.jpg" alt="SSD диск" width="300">
+    <div id="products-container">
+    <p>Загрузка каталога...</p>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const container = document.getElementById('products-container');
+    const API_URL = 'https://raw.githubusercontent.com/kirilkazverevka-tech/homework-it/main/api/products.json';
+
+    try {
+        const response = await fetch(API_URL);
+        if (!response.ok) throw new Error('Network response was not ok');
+        
+        const products = await response.json();
+        
+        container.innerHTML = ''; 
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <h3>${product.name}</h3>
+                <p>Цена: ${product.price} ₽</p>
+                <p>В наличии: ${product.inStock ? 'Да' : 'Нет'}</p>
+            `;
+            container.appendChild(card);
+        });
+    } catch (error) {
+        console.error('Ошибка загрузки данных:', error);
+        container.innerHTML = '<p>Не удалось загрузить каталог. Попробуйте позже.</p>';
+    }
+});
+</script>
 <p>Все эти комлектующие имеют разные характеристики, поэтому главная наша задача - сделать так, чтобы не было переплаты за неиспользуемый функционал в той или иной части</p>
 <h2>Главные характеристики: на что смотреть при покупке</h2>
 
